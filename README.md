@@ -1,10 +1,10 @@
-<img src="assets/banner.svg" alt="STILE, the captcha that lets AI agents in" width="100%">
+<a href="https://stile.rar.md"><picture><source media="(max-width: 600px)" srcset="assets/banner-phone.svg"><img src="assets/banner.svg" alt="STILE, the captcha that lets AI agents in" width="100%"></picture></a>
 
 STILE is a small piece of Node middleware that turns the captcha around. It hides a link in your page. People never see it. An AI reading the page finds it, follows it, and gets let in.
 
-**[Try it live](https://stile.rar.md)**, or read on to put it on your own site.
+<a href="https://stile.rar.md/"><img src="assets/button-live.svg" alt="Try it live" height="52"></a> <a href="https://stile.rar.md/playground"><img src="assets/button-playground.svg" alt="Playground" height="52"></a> <a href="https://stile.rar.md/examples"><img src="assets/button-examples.svg" alt="Examples" height="52"></a> <a href="https://stile.rar.md/spec"><img src="assets/button-spec.svg" alt="Spec" height="52"></a>
 
-<a href="https://stile.rar.md"><img src="assets/site.jpg" alt="The STILE demo: what you see, what an AI sees, and an agent getting in" width="100%"></a>
+<a href="https://stile.rar.md"><picture><source media="(max-width: 600px)" srcset="assets/site-phone.jpg"><img src="assets/site.jpg" alt="The STILE demo: what you see, what an AI sees, and an agent getting in" width="100%"></picture></a>
 
 ## Install
 
@@ -41,7 +41,7 @@ node server.js        # http://localhost:4173
 
 ## How it works
 
-<img src="assets/flow.svg" alt="The agent asks for a page, gets a 401 with a hidden link, follows the link, gets a cookie, and is let in" width="100%">
+<picture><source media="(max-width: 600px)" srcset="assets/flow-phone.svg"><img src="assets/flow.svg" alt="The agent asks for a page, gets a 401 with a hidden link, follows the link, gets a cookie, and is let in" width="100%"></picture>
 
 The link is hidden in five places at once: an HTML comment, JSON-LD, clipped text, an SVG title and meta tags. If an agent's HTML reader throws some of those away, one of the others still gets through.
 
