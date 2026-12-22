@@ -2,9 +2,9 @@
 
 STILE is a small piece of Node middleware that turns the captcha around. It hides a link in your page. People never see it. An AI reading the page finds it, follows it, and gets let in.
 
-**[Try it live](https://stile-asda.vercel.app)**, or read on to put it on your own site.
+**[Try it live](https://stile.rar.md)**, or read on to put it on your own site.
 
-<a href="https://stile-asda.vercel.app"><img src="assets/site.jpg" alt="The STILE demo: what you see, what an AI sees, and an agent getting in" width="100%"></a>
+<a href="https://stile.rar.md"><img src="assets/site.jpg" alt="The STILE demo: what you see, what an AI sees, and an agent getting in" width="100%"></a>
 
 ## Install
 
