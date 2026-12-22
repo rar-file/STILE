@@ -27,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Playground tests each get their own challenge at the right tier, and running
   them no longer changes the height of the page.
 
+### Removed
+
+- The wall, badge, sign-up, log-in and dashboard pages. Nothing linked to them, and the
+  accounts were only a mock-up. The `/api/wall`, `/api/adopters` and badge endpoints stay.
+
 ## [0.4.0] - 2026-06-12
 
 ### Added

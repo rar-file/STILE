@@ -64,8 +64,3 @@ nav.nav .nav-pill { justify-self: end; margin-right: var(--pad); font-size: 15px
 }
 
 .wide { width: 100%; padding: 16px 18px; }
-.all { grid-column: 1 / -1; }
-.list .all, .list > div { display: grid; gap: 10px; align-content: start; }
-.list h2, .list .wn, .list .domain { overflow-wrap: anywhere; }
-.list .wm, .list .meta, .list .pill { font-size: 13px; letter-spacing: 0; text-transform: none; opacity: 1; }
-.list .wm { flex-wrap: wrap; gap: 2px 14px; }

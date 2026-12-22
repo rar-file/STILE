@@ -25,7 +25,7 @@ test('GET /spec serves spec.html', async () => {
   } finally { server.close(); }
 });
 
-for (const p of ['/playground', '/wall', '/dashboard', '/adopters', '/examples']) {
+for (const p of ['/playground', '/examples']) {
   test(`GET ${p} serves an HTML page`, async () => {
     const { server, port } = await startHandler();
     try {

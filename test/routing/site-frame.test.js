@@ -7,7 +7,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startHandler, request } = require('./helper');
 
-const OURS = ['/', '/playground', '/examples', '/spec', '/wall', '/adopters', '/signup', '/login', '/dashboard'];
+const OURS = ['/', '/playground', '/examples', '/spec'];
 const MADE_UP = ['news', 'docs', 'shop', 'jobs', 'weather'].map(s => '/examples/' + s);
 const pick = (html, tag) => (html.match(new RegExp(`<${tag} class="${tag === 'nav' ? 'nav' : 'end'}".*?</${tag}>`, 's')) || [''])[0];
 

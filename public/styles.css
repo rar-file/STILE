@@ -641,41 +641,6 @@ footer.foot a:hover { background: var(--yellow); color: var(--black); padding: 2
   padding: 14px 16px; margin: 18px 0; font-size: 14px; font-weight: 500;
 }
 
-.wall-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0; border-top: var(--line-w) solid var(--black);
-}
-.wall-item {
-  padding: 18px 22px;
-  border-right: var(--line-w) solid var(--black);
-  border-bottom: var(--line-w) solid var(--black);
-  background: var(--paper);
-}
-.wall-item:hover { background: var(--yellow); }
-.wall-item .wn { font-family: var(--mono); font-size: 14px; font-weight: 700; word-break: break-all; }
-.wall-item .wm { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; opacity: .75; }
-.wall-item .wb { background: var(--black); height: 6px; margin-top: 10px; }
-
-.adopters-list {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 0; border-top: var(--line-w) solid var(--black);
-}
-.adopter-card {
-  padding: 18px 22px;
-  border-right: var(--line-w) solid var(--black);
-  border-bottom: var(--line-w) solid var(--black);
-  background: var(--paper);
-}
-.adopter-card .domain { font-family: var(--mono); font-size: 14px; font-weight: 700; word-break: break-all; margin-top: 8px; }
-.adopter-card .meta   { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; opacity: .75; margin-top: 8px; }
-.adopter-card .pill   {
-  display: inline-block; padding: 2px 8px; border: 2px solid var(--black);
-  font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
-  background: var(--paper);
-}
-.adopter-card .pill.verified { background: var(--blue); color: #fff; }
-.adopter-card .pill.rejected { background: var(--red); color: #fff; }
-
 /* ---- Admin dashboard ---- */
 .admin-stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
   border-top: var(--line-w) solid var(--black); border-bottom: var(--line-w) solid var(--black); }
