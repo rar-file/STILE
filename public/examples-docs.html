@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sprig — API documentation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 :root { --sp-bg: #0b1120; --sp-fg: #e6edf3; --sp-muted: #8b94a3; --sp-line: #1f2937; --sp-accent: #38bdf8; --sp-violet: #a78bfa; --sp-green: #4ade80; }
 body { background: var(--sp-bg); color: var(--sp-fg); font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; }
 .sp-shell { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
-@media (max-width: 900px) { .sp-shell { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .sp-shell { grid-template-columns: minmax(0, 1fr); } }
 
 .sp-side {
   background: #07090f; border-right: 1px solid var(--sp-line); padding: 24px 22px;
@@ -118,6 +120,18 @@ body { background: var(--sp-bg); color: var(--sp-fg); font-family: 'Inter', syst
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <span class="swatch"><span class="r"></span><span class="b"></span><span class="y"></span></span>
+    <span class="name">STILE</span>
+  </a>
+  <div class="links">
+    <a href="/playground">Playground</a>
+    <a href="/examples" aria-current="page">Examples</a>
+    <a href="/spec">Spec</a>
+  </div>
+  <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
+</nav>
 
 <div class="sp-shell">
   <aside class="sp-side">

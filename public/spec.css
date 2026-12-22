@@ -1,0 +1,12 @@
+/* The spec's own parts. The frame comes from site.css. */
+.toc { position: sticky; top: 28px; display: grid; gap: 18px; }
+.toc ol { list-style: none; font-weight: 700; font-size: 17px; }
+.toc a { color: inherit; } .toc li a { display: block; padding: 5px 0; text-decoration: none; }
+.toc li a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.prose > * + * { margin-top: 16px; }
+.prose > h2 { margin-top: 64px; scroll-margin-top: 24px; } .prose > h2:first-child { margin-top: 0; }
+.prose > h3 { margin-top: 32px; } .prose > h2 + h3 { margin-top: 20px; }
+.site .prose p { max-width: 62ch; }
+.prose a { color: var(--blue); }
+.prose pre { padding: 16px 18px; }
+@media (max-width: 860px) { .toc { position: static; } .toc li a { padding: 8px 0; } }

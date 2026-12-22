@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boreal Met — observation network</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 :root { --bm-bg: #0c1117; --bm-fg: #c9d4e0; --bm-dim: #6b7280; --bm-line: #1c2230; --bm-amber: #fbbf24; --bm-cyan: #67e8f9; --bm-red: #ef4444; --bm-green: #34d399; }
 /* Match styles.css's `html, body` selector so source order resolves the
@@ -112,7 +114,7 @@ html, body { background: var(--bm-bg); color: var(--bm-fg); font-family: 'Inter'
   background: #060a0f; border: 1px solid var(--bm-line); border-radius: 0;
   display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px;
 }
-@media (max-width: 900px) { .bm-feed { grid-template-columns: 1fr; padding: 22px; } }
+@media (max-width: 900px) { .bm-feed { grid-template-columns: minmax(0, 1fr); padding: 22px; } }
 .bm-feed h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; color: var(--bm-fg); }
 .bm-feed h2 em { font-style: normal; color: var(--bm-amber); }
 .bm-feed p { color: var(--bm-dim); font-size: 14px; line-height: 1.6; margin-top: 12px; max-width: 56ch; }
@@ -138,9 +140,22 @@ html, body { background: var(--bm-bg); color: var(--bm-fg); font-family: 'Inter'
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
 }
 .bm-foot a { color: var(--bm-cyan); text-decoration: none; }
+@media (max-width: 700px) { .bm-nav { flex-wrap: wrap; gap: 12px; padding: 14px 16px; } .bm-nav-links { order: 3; width: 100%; flex-wrap: wrap; gap: 8px 18px; } }
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <span class="swatch"><span class="r"></span><span class="b"></span><span class="y"></span></span>
+    <span class="name">STILE</span>
+  </a>
+  <div class="links">
+    <a href="/playground">Playground</a>
+    <a href="/examples" aria-current="page">Examples</a>
+    <a href="/spec">Spec</a>
+  </div>
+  <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
+</nav>
 
 <div class="bm-nav">
   <div class="bm-brand"><span class="ico"></span>Boreal Met</div>

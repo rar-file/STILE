@@ -1,33 +1,12 @@
-/* The homepage only. Colours, fonts and buttons come from styles.css. */
-.home { overflow-x: clip; }
-.home nav.nav { padding: 14px clamp(16px, 3vw, 36px); }
-.home h1 { font-weight: 900; font-size: clamp(42px, 7.2vw, 104px); line-height: .95; letter-spacing: -.045em; word-spacing: .06em; text-wrap: balance; }
-.home h2 { font-weight: 900; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -.03em; word-spacing: .08em; }
-.home p { font-size: 17px; max-width: 46ch; }
-.home .btn { font-size: 15px; letter-spacing: 0; text-transform: none; min-height: 48px; display: inline-flex; align-items: center; }
-.home pre { font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-
-/* One grid for the whole page: three equal columns, and the black shows through
-   the gaps, so the lines meet from top to bottom. */
-.hero, .try, .use { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--line-w); background: var(--black); border-bottom: var(--line-w) solid var(--black); }
-.say, .how { grid-column: span 2; }
-.say, .try > div, .use > div { padding: clamp(24px, 3vw, 40px) clamp(16px, 3vw, 36px); background: var(--paper); }
-.say { display: grid; gap: 24px; justify-items: start; align-content: center; min-height: min(70vh, 680px); }
-.say p { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; }
-.art { display: grid; gap: var(--line-w); grid-template: 3fr 1.3fr 1.7fr / 1.6fr 1fr; }
-.art .b { background: var(--blue); grid-column: 1 / 3; } .art .p { background: var(--paper); } .art .y { background: var(--yellow); grid-row: 2 / 4; grid-column: 2; }
-.art .r { background: var(--red); } .art .k { display: none; }
+/* The homepage's own parts. The frame comes from site.css. */
 
 /* Heading, box and last line sit level across all three. */
 .try { grid-template-rows: auto minmax(330px, auto) auto; }
 .try > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 20px; }
 .try > div > p { align-self: center; min-height: 48px; display: flex; align-items: center; }
-.box { border: 4px solid var(--black); background: #fff; min-width: 0; }
 .page { display: grid; place-content: center; text-align: center; gap: 6px; padding: 16px; }
 .page b { font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
-.home .try .hid { background: var(--yellow); }
-.home pre.box { padding: 16px; height: 0; min-height: 100%; overflow: auto; }
-.home .try .run { background: var(--blue); color: #fff; }
+.try pre.box { padding: 16px; height: 0; min-height: 100%; overflow: auto; }
 .run .btn { justify-self: start; min-width: 168px; justify-content: center; }
 
 /* The three steps are always there and always the same size. Running only fills them in. */
@@ -38,21 +17,9 @@
 #log span { grid-column: 1 / 3; font: 13px/1.5 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #log .bad { background: var(--yellow); color: var(--black); } #log .ok { background: var(--paper); color: var(--black); } #log .in { background: var(--black); color: var(--paper); }
 
-.use > div { display: grid; gap: 18px; align-content: start; justify-items: start; }
-.how pre { width: 100%; border: 4px solid var(--black); background: #fff; padding: 18px; font-size: 14px; }
-.home .use .not { background: var(--red); color: #fff; }
-.home .run .btn, .home .not .btn { background: var(--paper); color: var(--black); border-color: var(--black); box-shadow: 4px 4px 0 var(--black); }
-.home .run .btn:hover, .home .not .btn:hover { background: var(--yellow); }
-
-.end { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 22px clamp(16px, 3vw, 36px); font-weight: 700; }
-.end a { color: inherit; min-height: 32px; } .end span { margin-right: auto; }
+.how pre { width: 100%; padding: 18px; font-size: 14px; }
 
 @media (max-width: 860px) {
-  .hero, .try, .use { grid-template-columns: minmax(0, 1fr); }
-  .say, .how { grid-column: auto; }
-  .say { min-height: 0; }
-  .art { height: 190px; grid-template: 1fr 1fr / 1.4fr 1fr 1.6fr; }
-  .art .b { grid-area: 1 / 1 / 3 / 2; } .art .p { grid-area: 1 / 2; } .art .y { grid-area: 2 / 2; } .art .r { grid-area: 1 / 3 / 3 / 4; }
   .try { grid-template-rows: none; }
   .try > div { grid-row: auto; grid-template-rows: auto 300px auto; }
   .try .see { grid-template-rows: auto 190px auto; }

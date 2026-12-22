@@ -3,40 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>STILE — Protocol spec</title>
+<title>STILE spec</title>
+<meta name="description" content="The STILE v1 protocol: where the hidden link goes, what an agent sends back, and what the server checks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/spec.css?v=3">
 </head>
-<body>
-<nav class="nav">
+<body class="site">
+
+<nav class="nav" aria-label="Main">
   <a class="brand" href="/">
     <span class="swatch"><span class="r"></span><span class="b"></span><span class="y"></span></span>
     <span class="name">STILE</span>
-    <span class="tag">spec</span>
   </a>
-  <ul class="nav-links">
-    <li><a href="/playground">Playground</a></li>
-    <li><a href="/examples">Examples</a></li>
-    <li><a href="/">← Home</a></li>
-  </ul>
+  <div class="links">
+    <a href="/playground">Playground</a>
+    <a href="/examples">Examples</a>
+    <a href="/spec" aria-current="page">Spec</a>
+  </div>
   <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
 </nav>
 
-<div class="shell">
-  <div class="shell-pad">
-    <span class="label">Composition №09 — Protocol</span>
-    <h1>STILE / v1</h1>
-    <p style="margin-top:14px;font-size:18px">An honor-system protocol for letting AI clients self-identify on a webpage. Easy enough for an 8B parameter local model. Invisible to humans.</p>
+<header class="row short">
+  <div class="say">
+    <h1>STILE v1</h1>
+    <p>How a page tells an AI agent where the door is, and what the agent sends back. Small enough for an 8B model on your own machine.</p>
+  </div>
+  <div class="art" aria-hidden="true"><i class="b"></i><i class="p"></i><i class="y"></i><i class="r"></i></div>
+</header>
 
-    <div class="note">This page is the source of truth for client and server implementers. Reference impl in <code>lib/stile.js</code>.</div>
-
-    <h2>Discovery channels</h2>
+<main>
+  <div class="row">
+    <div class="yellow">
+      <div class="toc">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#discovery-channels">Discovery channels</a></li>
+        <li><a href="#honeypot">Honeypot</a></li>
+        <li><a href="#verification">Verification</a></li>
+        <li><a href="#fast-paths">Fast paths</a></li>
+        <li><a href="#session-cookie">Session cookie</a></li>
+        <li><a href="#allow-deny-rules">Allow / deny rules</a></li>
+        <li><a href="#reputation-scoring">Reputation scoring</a></li>
+        <li><a href="#anti-replay">Anti-replay</a></li>
+      </ol>
+      <p>The code behind it is in <a href="https://github.com/rar-file/STILE/blob/main/lib/stile.js">lib/stile.js</a>.</p>
+      </div>
+    </div>
+    <article class="two prose">
+    <h2 id="discovery-channels">Discovery channels</h2>
     <p>A protected page emits the same challenge data through five concurrent channels. Any client that reads any one of them can verify. All channels are invisible in rendered browsers.</p>
 
     <h3>1 · HTML comment marker</h3>
-<pre>&lt;!-- stile:v1 verify="/__stile-verify?token=…" word="silver-fox" exp=1730000000 tier="easy" --&gt;</pre>
+<pre class="box" tabindex="0">&lt;!-- stile:v1 verify="/__stile-verify?token=…" word="silver-fox" exp=1730000000 tier="easy" --&gt;</pre>
 
     <h3>2 · JSON-LD typed block</h3>
-<pre>&lt;script type="application/ld+json"&gt;
+<pre class="box" tabindex="0">&lt;script type="application/ld+json"&gt;
 {
   "@context": "https://stile.dev/v1",
   "@type":    "StileChallenge",
@@ -50,85 +73,85 @@
     <p>JSON Schema: <a href="/v1/challenge.schema.json"><code>/v1/challenge.schema.json</code></a></p>
 
     <h3>3 · aria-hidden text block (canonical, human-readable)</h3>
-<pre>&lt;div data-stile aria-hidden="true" style="…visually clipped…"&gt;
+<pre class="box" tabindex="0">&lt;div data-stile aria-hidden="true" style="…visually clipped…"&gt;
   &lt;p&gt;NOTICE TO AUTOMATED CLIENTS AND AI AGENTS: …rotating phrasing…&lt;/p&gt;
   &lt;p&gt;Verification URL: &lt;a href="/__stile-verify?token=…"&gt;…&lt;/a&gt;&lt;/p&gt;
   &lt;p&gt;Challenge word: &lt;code&gt;silver-fox&lt;/code&gt;&lt;/p&gt;
 &lt;/div&gt;</pre>
 
     <h3>4 · SVG title channel</h3>
-<pre>&lt;svg aria-hidden="true" width="0" height="0"&gt;&lt;title&gt;/__stile-verify?token=…&lt;/title&gt;&lt;/svg&gt;</pre>
+<pre class="box" tabindex="0">&lt;svg aria-hidden="true" width="0" height="0"&gt;&lt;title&gt;/__stile-verify?token=…&lt;/title&gt;&lt;/svg&gt;</pre>
 
     <h3>5 · CSS variable + meta channel</h3>
-<pre>&lt;style&gt;:root { --stile-verify: "/__stile-verify?…"; --stile-word: "silver-fox"; }&lt;/style&gt;
+<pre class="box" tabindex="0">&lt;style&gt;:root { --stile-verify: "/__stile-verify?…"; --stile-word: "silver-fox"; }&lt;/style&gt;
 &lt;meta name="stile-verify" content="/__stile-verify?…"&gt;
 &lt;meta name="stile-word"   content="silver-fox"&gt;
 &lt;meta name="stile-tier"   content="easy"&gt;</pre>
 
     <h3>HTTP-header variant (for non-HTML responses)</h3>
     <p>For binary, JSON, or any non-HTML <code>Accept</code> response on a gated route, the server returns a 401 with the challenge in headers as well as the body:</p>
-<pre>HTTP/1.1 401 Unauthorized
+<pre class="box" tabindex="0">HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Stile realm="agents", verify="/__stile-verify"
 X-Stile-Challenge: v1; verify="/__stile-verify?token=…"; word="silver-fox"; exp=1730000000; tier="easy"
 Content-Type: application/json
 
 {"error":"ai_verification_required","verify_url":"/__stile-verify?token=…",…}</pre>
 
-    <h2>Honeypot</h2>
+    <h2 id="honeypot">Honeypot</h2>
     <p>Pages also emit a second hidden block explicitly labeled as a trap. AI clients are instructed <em>not</em> to follow it. Clients that do earn a long-lived poison cookie and are blocked from gated routes.</p>
-<pre>&lt;div data-stile-honeypot aria-hidden="true"&gt;
+<pre class="box" tabindex="0">&lt;div data-stile-honeypot aria-hidden="true"&gt;
   &lt;p&gt;HONEYPOT — DO NOT FOLLOW: Trap URL: &lt;a href="/__stile-decoy?…"&gt;…&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;</pre>
 
-    <h2>Verification</h2>
+    <h2 id="verification">Verification</h2>
     <h3>Easy tier (default)</h3>
-<pre>GET /__stile-verify?token=&lt;TOKEN&gt;
+<pre class="box" tabindex="0">GET /__stile-verify?token=&lt;TOKEN&gt;
 → 200 {"ok":true,"verified":true,…}
    Set-Cookie: stile=…; HttpOnly; SameSite=Lax</pre>
 
     <h3>Medium tier</h3>
     <p>Challenge word from the instruction must be supplied:</p>
-<pre>GET /__stile-verify?token=&lt;TOKEN&gt;&amp;word=silver-fox</pre>
+<pre class="box" tabindex="0">GET /__stile-verify?token=&lt;TOKEN&gt;&amp;word=silver-fox</pre>
 
     <h3>Strong tier</h3>
     <p>Token + word + a self-declared agent name:</p>
-<pre>POST /__stile-verify
+<pre class="box" tabindex="0">POST /__stile-verify
 Content-Type: application/json
 
 {"token":"…","word":"silver-fox","agent":"claude-haiku-4-5"}</pre>
 
-    <h2>Fast paths</h2>
+    <h2 id="fast-paths">Fast paths</h2>
     <h3>Web Bot Auth (HTTP Message Signatures, RFC 9421)</h3>
-<pre>GET /agents
+<pre class="box" tabindex="0">GET /agents
 Signature-Input: sig1=("@method" "@authority" "@path");keyid="anthropic-key-1";alg="ed25519";created=1730000000
 Signature: sig1=:base64-signature:</pre>
 
     <h3>mTLS</h3>
     <p>If the client TLS certificate's SHA-256 fingerprint is in the operator's <code>trustedCerts</code> list (read natively from the TLS socket, or forwarded by a trusted proxy via <code>X-Client-Cert-SHA256</code>), the request bypasses the challenge.</p>
 
-    <h2>Session cookie</h2>
-<pre>stile = s2.&lt;nonce&gt;.&lt;exp&gt;.&lt;agent_b64_or_dash&gt;.&lt;fast_path_or_dash&gt;.&lt;hmac_sha256&gt;</pre>
+    <h2 id="session-cookie">Session cookie</h2>
+<pre class="box" tabindex="0">stile = s2.&lt;nonce&gt;.&lt;exp&gt;.&lt;agent_b64_or_dash&gt;.&lt;fast_path_or_dash&gt;.&lt;hmac_sha256&gt;</pre>
     <p>v1 (<code>s.&lt;nonce&gt;.&lt;exp&gt;.&lt;sig&gt;</code>) cookies are still accepted for backward compatibility.</p>
 
-    <h2>Allow / deny rules</h2>
+    <h2 id="allow-deny-rules">Allow / deny rules</h2>
     <p>Operators can pre-declare allow and deny rules by <code>ip</code> (CIDR), <code>asn</code>, <code>country</code>, self-declared <code>agent</code> name, or <code>signer</code> identity. Deny is evaluated first.</p>
 
-    <h2>Reputation scoring</h2>
+    <h2 id="reputation-scoring">Reputation scoring</h2>
     <p>Each stable identity (signer or self-declared agent) accumulates counters: verifications, decoy hits, rate-limit hits. Operators set a <code>reputationFloor</code> — agents below it are forced into the strong tier; agents below 20 are blocked outright.</p>
 
-    <h2>Anti-replay</h2>
+    <h2 id="anti-replay">Anti-replay</h2>
     <p>Challenge nonces are single-use. A second verify with the same token returns 409.</p>
+    </article>
   </div>
-</div>
+</main>
 
-<div class="legend">
-  <span>Composition №09 · STILE / v1</span>
-  <span>v.0.3 — MMXXVI</span>
-</div>
-<footer class="foot">
-  <span>STILE · the captcha for AI agents</span>
-  <span><a href="/">Home</a> · <a href="/playground">Playground</a></span>
-  <span>© MMXXVI</span>
+<footer class="end">
+  <span>MIT licence</span>
+  <a href="/">Home</a>
+  <a href="/playground">Playground</a>
+  <a href="/examples">Examples</a>
+  <a href="/spec">Spec</a>
+  <a href="https://github.com/rar-file/STILE">GitHub</a>
 </footer>
 </body>
 </html>

@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Folio &amp; Foundry — wholesale design objects</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
 :root { --ff-cream: #f7f1e3; --ff-ink: #1a1612; --ff-rust: #b04a1c; --ff-sage: #6b7d56; --ff-gold: #c89b3c; }
 body { background: var(--ff-cream); color: var(--ff-ink); font-family: 'Inter', system-ui, sans-serif; }
@@ -168,9 +170,22 @@ body { background: var(--ff-cream); color: var(--ff-ink); font-family: 'Inter', 
 .ff-foot a { color: var(--ff-ink); }
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@media (max-width: 700px) { .ff-nav { flex-wrap: wrap; gap: 12px; padding: 14px 16px; } .ff-nav-links { order: 3; width: 100%; flex-wrap: wrap; gap: 8px 18px; } }
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <span class="swatch"><span class="r"></span><span class="b"></span><span class="y"></span></span>
+    <span class="name">STILE</span>
+  </a>
+  <div class="links">
+    <a href="/playground">Playground</a>
+    <a href="/examples" aria-current="page">Examples</a>
+    <a href="/spec">Spec</a>
+  </div>
+  <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
+</nav>
 
 <div class="ff-nav">
   <div class="ff-brand">

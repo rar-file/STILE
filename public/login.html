@@ -4,17 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Log in · STILE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
-  .auth-shell { max-width: 1340px; margin: 0 auto; border-left: var(--line-w) solid var(--black); border-right: var(--line-w) solid var(--black); min-height: calc(100vh - 78px); background: var(--paper); }
-  @media (min-width: 1400px) { .auth-side { padding: 76px 60px; } .auth-form { padding: 76px 60px; } }
-  .auth-grid { display: grid; grid-template-columns: 1fr 1.1fr; min-height: calc(100vh - 78px); }
-  .auth-side { padding: 56px 44px; border-right: var(--line-w) solid var(--black); display: flex; flex-direction: column; justify-content: space-between; background: var(--yellow); }
-  .auth-side h1 { font-size: clamp(48px, 6vw, 84px); font-weight: 900; letter-spacing: -.04em; line-height: .92; color: var(--black); }
-  .auth-side .out { -webkit-text-stroke: 3px var(--black); color: transparent; }
-  .auth-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--black); }
-  .auth-meta span { border: 2px solid var(--black); padding: 4px 9px; }
-  .auth-form { padding: 56px 44px; display: flex; flex-direction: column; gap: 18px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
   .field input { font-family: var(--mono); font-size: 14px; padding: 12px 14px; border: 2px solid var(--black); background: #fff; }
@@ -29,38 +22,32 @@
   .auth-err.on { display: block; }
   .auth-err { display: none; }
   .auth-disclosure { background: var(--black); color: var(--paper); padding: 10px 14px; font-family: var(--mono); font-size: 11px; }
-  @media (max-width: 800px) { .auth-grid { grid-template-columns: 1fr; } .auth-side { border-right: none; border-bottom: var(--line-w) solid var(--black); } }
+  .auth-err { width: 100%; }
+  .field, .auth-submit { width: 100%; }
+  .field label { font-size: 15px; letter-spacing: 0; text-transform: none; }
+  .field input { font-size: 16px; border-width: 4px; min-height: 48px; width: 100%; }
 </style>
 </head>
-<body>
-<nav class="nav">
+<body class="site">
+<nav class="nav" aria-label="Main">
   <a class="brand" href="/">
     <span class="swatch"><span class="r"></span><span class="b"></span><span class="y"></span></span>
     <span class="name">STILE</span>
-    <span class="tag">v0.3</span>
   </a>
-  <ul class="nav-links">
-    <li><a href="/spec">Spec</a></li>
-    <li><a href="/playground">Playground</a></li>
-    <li><a href="/wall">Wall</a></li>
-  </ul>
-  <a class="nav-pill" href="/signup">Sign up →</a>
+  <div class="links">
+    <a href="/playground">Playground</a>
+    <a href="/examples">Examples</a>
+    <a href="/spec">Spec</a>
+  </div>
+  <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
 </nav>
 
-<div class="auth-shell">
-  <div class="auth-grid">
-    <section class="auth-side">
-      <div>
-        <span class="label">Composition · Return</span>
-        <h1>Welcome<br>back<br>in.</h1>
-      </div>
-      <div class="auth-meta">
-        <span>preview · local-only</span>
-      </div>
-    </section>
-
-    <form class="auth-form" id="form" autocomplete="on">
-      <span class="label">Log in</span>
+<main class="row">
+  <div class="say yellow">
+    <h1>Log in.</h1>
+    <p>A mock-up of what a hosted STILE could look like. There is no real account behind it.</p>
+  </div>
+    <form class="stack" id="form" autocomplete="on">
 
       <div class="auth-err" id="err"></div>
 
@@ -73,13 +60,21 @@
         <input id="password" type="password" name="password" autocomplete="current-password" required>
       </div>
 
-      <button class="auth-submit" type="submit">Log in →</button>
+      <button class="btn solid" type="submit">Log in</button>
 
-      <p class="auth-alt">No account? <a href="/signup">Sign up</a>.</p>
-      <p class="auth-disclosure">Preview · accounts live in your browser only · no recovery if you clear data.</p>
+      <p>No account? <a href="/signup">Sign up</a>.</p>
+      <p>This is only a mock-up. What you type stays in this browser and is never sent.</p>
     </form>
-  </div>
-</div>
+</main>
+
+<footer class="end">
+  <span>MIT licence</span>
+  <a href="/">Home</a>
+  <a href="/playground">Playground</a>
+  <a href="/examples">Examples</a>
+  <a href="/spec">Spec</a>
+  <a href="https://github.com/rar-file/STILE">GitHub</a>
+</footer>
 
 <script src="/_auth.js"></script>
 <script>

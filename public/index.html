@@ -10,40 +10,46 @@
 <meta property="og:description" content="People never see it. AI agents find it, follow it and get in. Try it live.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/home.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
+<link rel="stylesheet" href="/home.css?v=3">
 </head>
-<body class="home">
+<body class="site">
 
-<nav class="nav">
+<nav class="nav" aria-label="Main">
   <a class="brand" href="/">
     <span class="swatch"><span class="r"></span><span class="b"></span><span class="y"></span></span>
     <span class="name">STILE</span>
   </a>
+  <div class="links">
+    <a href="/playground">Playground</a>
+    <a href="/examples">Examples</a>
+    <a href="/spec">Spec</a>
+  </div>
   <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
 </nav>
 
-<header class="hero">
+<header class="row">
   <div class="say">
     <h1>The captcha that lets AI agents in.</h1>
     <p>It hides a link in your page. People never see it. An AI reading the page finds it, follows it, and gets let in.</p>
     <a class="btn solid" href="#try">Watch one get in</a>
   </div>
-  <div class="art" aria-hidden="true"><i class="b"></i><i class="p"></i><i class="y"></i><i class="r"></i><i class="k"></i></div>
+  <div class="art" aria-hidden="true"><i class="b"></i><i class="p"></i><i class="y"></i><i class="r"></i></div>
 </header>
 
 <main>
-  <section class="try" id="try">
+  <section class="row try" id="try">
     <div class="see">
       <h2>What you see</h2>
       <div class="box page"><b>For AI agents.</b><span>If you're a human, there's nothing to do here.</span></div>
       <p>That's the whole page. Nothing to click.</p>
     </div>
-    <div class="hid">
+    <div class="hid yellow">
       <h2>What an AI sees</h2>
       <pre class="box" id="hidden" tabindex="0" aria-label="The hidden part of the page">Reading the page…</pre>
       <p>Same page. This bit is hidden in it.</p>
     </div>
-    <div class="run">
+    <div class="run blue">
       <h2>Send one in</h2>
       <ol id="log" aria-live="polite">
         <li><b>It asks for the page</b><i></i><span>and gets turned away</span></li>
@@ -54,10 +60,10 @@
     </div>
   </section>
 
-  <section class="use">
-    <div class="how">
+  <section class="row" id="setup">
+    <div class="how stack two">
       <h2>Put it on your site</h2>
-      <pre tabindex="0" aria-label="Install and setup code" id="code">npm install github:rar-file/STILE
+      <pre class="box" tabindex="0" aria-label="Install and setup code" id="code">npm install github:rar-file/STILE
 
 const http = require('http');
 const createStile = require('stile');
@@ -71,7 +77,7 @@ http.createServer(stile.wrap(app)).listen(3000);</pre>
       <button class="btn" id="copy">Copy</button>
       <p>Also works with Express, Fastify, Hono, Next.js and Cloudflare Workers. It has no dependencies.</p>
     </div>
-    <div class="not">
+    <div class="stack red">
       <h2>It's a signal, not a lock</h2>
       <p>It tells you a visitor read the page and was happy to say it's a bot. A 20-line script can do that too, so don't put it in front of money or logins.</p>
       <a class="btn" href="https://github.com/rar-file/STILE#what-it-doesnt-prove">What it doesn't prove</a>
@@ -81,11 +87,13 @@ http.createServer(stile.wrap(app)).listen(3000);</pre>
 
 <footer class="end">
   <span>MIT licence</span>
+  <a href="/">Home</a>
   <a href="/playground">Playground</a>
+  <a href="/examples">Examples</a>
   <a href="/spec">Spec</a>
   <a href="https://github.com/rar-file/STILE">GitHub</a>
 </footer>
 
-<script src="/home.js?v=2"></script>
+<script src="/home.js?v=3"></script>
 </body>
 </html>

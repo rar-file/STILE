@@ -108,3 +108,14 @@ test('GET /badge.js returns the JS snippet with the right Content-Type', async (
     assert.match(r.body, /data-stile-badge/);
   } finally { server.close(); }
 });
+
+test('GET /api/peek gives a trap link that really triggers the trap', async () => {
+  const { server, port } = await startHandler();
+  try {
+    const j = JSON.parse((await request(port, '/api/peek')).body);
+    assert.match(j.channels.honeypot_decoy_url, /^\/__stile-decoy\?token=/);
+    const r = await request(port, j.channels.honeypot_decoy_url);
+    assert.equal(r.status, 403);
+    assert.equal(JSON.parse(r.body).error, 'honeypot_triggered');
+  } finally { server.close(); }
+});

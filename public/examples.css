@@ -1,0 +1,11 @@
+/* The examples page's own parts. The frame comes from site.css. */
+.cards { grid-template-rows: auto; }
+.card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 18px; justify-items: start; text-decoration: none; }
+.card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; width: 100%; border-top: 4px solid currentColor; padding-top: 14px; }
+.card dt { font-weight: 700; font-size: 15px; }
+.card dd { font: 13px/1.75 var(--mono); overflow-wrap: anywhere; }
+.card.red:hover .btn, .card.blue:hover .btn { background: var(--yellow); }
+.card.yellow:hover .btn { background: var(--black); color: var(--paper); }
+.card:not(.red):not(.blue):not(.yellow):hover .btn { background: var(--yellow); }
+.code pre { width: 100%; padding: 18px; font-size: 14px; }
+@media (max-width: 860px) { .card { grid-row: auto; grid-template-rows: none; } }

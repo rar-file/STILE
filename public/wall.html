@@ -4,53 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STILE — Wall of Agents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site.css?v=3">
 </head>
-<body>
-<nav class="nav">
+<body class="site">
+<nav class="nav" aria-label="Main">
   <a class="brand" href="/">
     <span class="swatch"><span class="r"></span><span class="b"></span><span class="y"></span></span>
     <span class="name">STILE</span>
-    <span class="tag">wall</span>
   </a>
-  <ul class="nav-links">
-    <li><a href="/spec">Spec</a></li>
-    <li><a href="/playground">Playground</a></li>
-    <li><a href="/examples">Examples</a></li>
-    <li><a href="/">← Home</a></li>
-  </ul>
-  <a class="nav-pill" id="nav-auth" href="/signup">Sign up →</a>
+  <div class="links">
+    <a href="/playground">Playground</a>
+    <a href="/examples">Examples</a>
+    <a href="/spec">Spec</a>
+  </div>
+  <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
 </nav>
 
-<div class="shell">
-  <div class="shell-pad">
-    <span class="label">Composition №11</span>
-    <h1>Agents that<br>walked through.</h1>
+<header class="row short">
+  <div class="say">
+    <h1>Who got in.</h1>
+    <p>Agents that gave a name on the way through. The list starts again when the server restarts.</p>
   </div>
-  <div class="wall-grid" id="wall-grid">
-    <div style="padding:24px 28px;font-weight:700">Loading…</div>
-  </div>
-</div>
+  <div class="art" aria-hidden="true"><i class="b"></i><i class="p"></i><i class="y"></i><i class="r"></i></div>
+</header>
 
-<div class="legend">
-  <span>Composition №11 · Wall of Agents</span>
-  <span>Updates every 8s</span>
-  <span>v.0.3 — MMXXVI</span>
-</div>
-<footer class="foot">
-  <span>STILE · the captcha for AI agents</span>
-  <span><a href="/">Home</a> · <a href="/playground">Playground</a></span>
-  <span>© MMXXVI</span>
+<main>
+  <section class="row list" id="wall-grid"><div class="all">Loading…</div></section>
+</main>
+
+<footer class="end">
+  <span>MIT licence</span>
+  <a href="/">Home</a>
+  <a href="/playground">Playground</a>
+  <a href="/examples">Examples</a>
+  <a href="/spec">Spec</a>
+  <a href="https://github.com/rar-file/STILE">GitHub</a>
 </footer>
 
-<script src="/_auth.js"></script>
-<script>
-  (function () {
-    if (!Auth.session()) return;
-    const pill = document.getElementById('nav-auth');
-    if (pill) { pill.textContent = 'Dashboard →'; pill.href = '/dashboard'; }
-  }());
-</script>
 <script>
 async function load() {
   const r = await fetch('/api/wall');
@@ -58,7 +50,7 @@ async function load() {
   const grid = document.getElementById('wall-grid');
   grid.innerHTML = '';
   if (!j.agents || j.agents.length === 0) {
-    grid.innerHTML = '<div style="padding:40px;font-weight:700;grid-column:1/-1">No agents have declared themselves yet. Be the first — pass <code style="background:#ebe4d2;padding:2px 6px;border:1px solid #0a0a0a">?agent=&lt;your-model-name&gt;</code> on /__stile-verify.</div>';
+    grid.innerHTML = '<div class="all"><h2>Nobody yet</h2><p>Send a name from the <a href="/playground">playground</a> and it shows up here.</p></div>';
     return;
   }
   const max = Math.max(...j.agents.map(a => a.verification_count));

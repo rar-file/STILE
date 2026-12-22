@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard · STILE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/site.css?v=3">
 <style>
   /* Auth-gate paint mask: hide the page until JS confirms a session, so an
      unauthed visitor never sees a flash of dashboard chrome. */
   html.gate body { visibility: hidden; }
 
-  .dash-shell { max-width: 1680px; margin: 0 auto; border-left: var(--line-w) solid var(--black); border-right: var(--line-w) solid var(--black); background: var(--paper); min-height: calc(100vh - 78px); }
+  .dash-shell { background: var(--paper); }
   /* Dashboard breathes at very large widths: bigger pads, taller tiles, stronger headings. */
   @media (min-width: 1400px) {
     .dash-head .h-cell { padding: 22px 36px; }
@@ -28,18 +30,18 @@
   .dash-head { display: grid; grid-template-columns: 1fr auto auto; align-items: stretch; border-bottom: var(--line-w) solid var(--black); }
   .dash-head .h-cell { padding: 18px 28px; border-right: var(--line-w) solid var(--black); display: flex; flex-direction: column; gap: 4px; }
   .dash-head .h-cell:last-child { border-right: none; }
-  .dash-head .h-label { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; opacity: .7; }
+  .dash-head .h-label { font-size: 13px; letter-spacing: 0; font-weight: 700; opacity: .7; }
   .dash-head .h-value { font-size: 16px; font-weight: 900; letter-spacing: -.01em; }
   .dash-head .h-value.mono { font-family: var(--mono); font-size: 13px; font-weight: 700; }
-  .dash-head .h-out { background: var(--black); color: var(--paper); border: 2px solid var(--black); padding: 8px 14px; font-weight: 900; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; align-self: center; margin-right: 18px; }
+  .dash-head .h-out { background: var(--black); color: var(--paper); border: 2px solid var(--black); padding: 8px 14px; font-weight: 900; font-size: 13px; letter-spacing: 0; cursor: pointer; align-self: center; margin-right: 18px; }
   .dash-head .h-out:hover { background: var(--paper); color: var(--black); }
 
   /* Disclosure strip */
-  .dash-note { background: var(--black); color: var(--paper); padding: 8px 28px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; border-bottom: var(--line-w) solid var(--black); }
+  .dash-note { background: var(--black); color: var(--paper); padding: 8px 28px; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; border-bottom: var(--line-w) solid var(--black); }
 
   /* Tabs */
   .dash-tabs { display: flex; border-bottom: var(--line-w) solid var(--black); background: var(--paper-2); }
-  .dash-tab { flex: 1; padding: 18px 0; text-align: center; font-weight: 900; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; border-right: 2px solid var(--black); background: transparent; color: var(--black); text-decoration: none; }
+  .dash-tab { flex: 1; padding: 18px 0; text-align: center; font-weight: 900; font-size: 13px; letter-spacing: 0; cursor: pointer; border-right: 2px solid var(--black); background: transparent; color: var(--black); text-decoration: none; }
   .dash-tab:last-child { border-right: none; }
   .dash-tab:hover { background: var(--yellow); }
   .dash-tab.active { background: var(--black); color: var(--paper); }
@@ -61,16 +63,16 @@
   .ov-tile.r   { background: var(--red);    color: #fff; }
   .ov-tile.y   { background: var(--yellow); color: var(--black); }
   .ov-tile.k   { background: var(--black);  color: var(--paper); }
-  .ov-tile .label { margin: 0; }
+  .ov-tile .label { margin: 0; font-size: 13px; letter-spacing: 0; text-transform: none; }
   .ov-tile .stat { font-weight: 900; font-size: 64px; line-height: .92; letter-spacing: -.03em; margin-top: auto; }
-  .ov-tile .sub  { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .9; }
+  .ov-tile .sub  { font-size: 13px; letter-spacing: 0; font-weight: 700; opacity: .9; }
   @media (max-width: 1000px) { .ov-tile.s3, .ov-tile.s4 { grid-column: span 6; } .ov-tile.s8 { grid-column: span 12; } }
   @media (max-width: 640px)  { .ov-tile { grid-column: 1 / -1 !important; } }
 
   /* ==== Snippet panel ==== */
   .snip-grid { display: grid; grid-template-columns: 220px 1fr; min-height: 480px; }
   .snip-side { border-right: var(--line-w) solid var(--black); display: flex; flex-direction: column; }
-  .snip-pick { padding: 16px 22px; border-bottom: 2px solid var(--black); font-weight: 900; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; background: var(--paper); }
+  .snip-pick { padding: 16px 22px; border-bottom: 2px solid var(--black); font-weight: 900; font-size: 13px; letter-spacing: 0; cursor: pointer; background: var(--paper); }
   .snip-pick:hover { background: var(--yellow); }
   .snip-pick.active { background: var(--black); color: var(--paper); }
   .snip-pick.b.active { background: var(--blue); color: #fff; }
@@ -78,7 +80,7 @@
   .snip-pick.y.active { background: var(--yellow); color: var(--black); }
   .snip-out { background: var(--black); color: var(--paper); padding: 24px 28px; font-family: var(--mono); font-size: 13px; line-height: 1.55; white-space: pre; overflow: auto; }
   .snip-bar { display: flex; gap: 10px; padding: 14px 28px; background: var(--paper-2); border-top: 2px solid var(--black); }
-  .snip-bar button { background: var(--black); color: var(--paper); border: 2px solid var(--black); padding: 8px 14px; font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .snip-bar button { background: var(--black); color: var(--paper); border: 2px solid var(--black); padding: 8px 14px; font-weight: 700; font-size: 13px; letter-spacing: 0; cursor: pointer; }
   .snip-bar button:hover { background: var(--yellow); color: var(--black); }
   .snip-bar .ok { background: var(--blue); color: #fff; border-color: var(--blue); }
   @media (max-width: 800px) { .snip-grid { grid-template-columns: 1fr; } .snip-side { border-right: none; border-bottom: 2px solid var(--black); flex-direction: row; flex-wrap: wrap; } .snip-pick { flex: 1; } }
@@ -86,7 +88,7 @@
   /* ==== Traffic panel ==== */
   .tr-head { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 18px 28px; border-bottom: 2px solid var(--black); background: var(--paper-2); }
   .tr-range { display: flex; gap: 0; }
-  .tr-range button { background: var(--paper); color: var(--black); border: 2px solid var(--black); padding: 8px 14px; font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; margin-left: -2px; }
+  .tr-range button { background: var(--paper); color: var(--black); border: 2px solid var(--black); padding: 8px 14px; font-weight: 700; font-size: 13px; letter-spacing: 0; cursor: pointer; margin-left: -2px; }
   .tr-range button.active { background: var(--black); color: var(--paper); }
   .tr-grid { display: grid; grid-template-columns: 1fr 1fr; }
   .tr-cell { padding: 28px; border-right: var(--line-w) solid var(--black); border-bottom: var(--line-w) solid var(--black); }
@@ -98,7 +100,7 @@
   /* ==== Agents panel ==== */
   .ag-table { width: 100%; border-collapse: collapse; }
   .ag-table th, .ag-table td { padding: 14px 18px; border-bottom: 2px solid var(--black); text-align: left; font-size: 13px; }
-  .ag-table th { background: var(--black); color: var(--paper); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .ag-table th { background: var(--black); color: var(--paper); font-size: 13px; letter-spacing: 0; }
   .ag-table tr:hover td { background: var(--yellow); }
   .ag-table .num { font-family: var(--mono); text-align: right; }
   .ag-empty { padding: 60px 28px; text-align: center; font-weight: 700; opacity: .55; font-size: 14px; letter-spacing: .04em; }
@@ -110,34 +112,32 @@
   .set-cell.danger { background: var(--red); color: #fff; }
   .set-cell h3 { font-size: 16px; font-weight: 900; letter-spacing: -.01em; }
   .set-field { display: flex; flex-direction: column; gap: 6px; }
-  .set-field label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .set-field label { font-size: 13px; letter-spacing: 0; font-weight: 700; }
   .set-field input, .set-field select { font-family: var(--mono); font-size: 13px; padding: 10px 12px; border: 2px solid var(--black); background: #fff; outline: none; }
   .set-row { display: flex; gap: 10px; flex-wrap: wrap; }
-  .set-row button { background: var(--black); color: var(--paper); border: 2px solid var(--black); padding: 9px 14px; font-weight: 700; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .set-row button { background: var(--black); color: var(--paper); border: 2px solid var(--black); padding: 9px 14px; font-weight: 700; font-size: 13px; letter-spacing: 0; cursor: pointer; }
   .set-row button:hover { background: var(--yellow); color: var(--black); }
   .set-cell.danger button { background: #fff; color: var(--red); border-color: #fff; }
-  .set-secret { font-family: var(--mono); font-size: 12px; word-break: break-all; padding: 10px 12px; background: var(--black); color: var(--paper); }
+  .set-secret { font-family: var(--mono); font-size: 13px; word-break: break-all; padding: 10px 12px; background: var(--black); color: var(--paper); }
   @media (max-width: 800px) { .set-grid { grid-template-columns: 1fr; } .set-cell { border-right: none; } }
 
   /* ==== Toast ==== */
-  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--black); color: var(--paper); padding: 10px 16px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; border: 2px solid var(--yellow); display: none; z-index: 100; }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--black); color: var(--paper); padding: 10px 16px; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; border: 2px solid var(--yellow); display: none; z-index: 100; }
   .toast.on { display: block; }
 </style>
 </head>
-<body>
-<nav class="nav">
+<body class="site">
+<nav class="nav" aria-label="Main">
   <a class="brand" href="/">
     <span class="swatch"><span class="r"></span><span class="b"></span><span class="y"></span></span>
     <span class="name">STILE</span>
-    <span class="tag">dashboard</span>
   </a>
-  <ul class="nav-links">
-    <li><a href="/spec">Spec</a></li>
-    <li><a href="/playground">Playground</a></li>
-    <li><a href="/wall">Wall</a></li>
-    <li><a href="/examples">Examples</a></li>
-  </ul>
-  <a class="nav-pill" href="/">← Home</a>
+  <div class="links">
+    <a href="/playground">Playground</a>
+    <a href="/examples">Examples</a>
+    <a href="/spec">Spec</a>
+  </div>
+  <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
 </nav>
 
 <div class="dash-shell">
@@ -327,6 +327,15 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<footer class="end">
+  <span>MIT licence</span>
+  <a href="/">Home</a>
+  <a href="/playground">Playground</a>
+  <a href="/examples">Examples</a>
+  <a href="/spec">Spec</a>
+  <a href="https://github.com/rar-file/STILE">GitHub</a>
+</footer>
 
 <script src="/_auth.js"></script>
 <script>

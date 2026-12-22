@@ -12,10 +12,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Vercel demo answered 500 to every request when `STILE_SECRET` was set but
   `STILE_IP_SALT` was not. The demo entry now fills in whichever one is missing.
 - The README said `npm install stile`, which installs an unrelated package.
+- The examples page showed an Express package and a `routes` option that don't
+  exist. It now shows the real adapter.
+- `/api/peek` always gave `honeypot_decoy_url: null`, so the playground's trap test
+  never sent the trap.
+- The badge loaded from, linked to and reported to `stile.dev`, which has no site.
+  It now uses `stile.rar.md`.
 
 ### Changed
 
 - One simple homepage with a live demo, and a shorter README.
+- Every page now shares one header, footer, grid and set of text sizes
+  (`public/site.css`). The playground, spec and examples pages were rebuilt on it.
+- Playground tests each get their own challenge at the right tier, and running
+  them no longer changes the height of the page.
 
 ## [0.4.0] - 2026-06-12
 
