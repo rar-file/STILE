@@ -10,7 +10,7 @@
 <meta property="og:description" content="People never see it. AI agents find it, follow it and get in. Try it live.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4efe2'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%23d62828' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='32' y='4' width='28' height='28' fill='%231949b8' stroke='%230a0a0a' stroke-width='4'/%3E%3Crect x='4' y='32' width='56' height='28' fill='%23f6c11c' stroke='%230a0a0a' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/home.css?v=2">
 </head>
 <body class="home">
 
@@ -35,17 +35,22 @@
   <section class="try" id="try">
     <div class="see">
       <h2>What you see</h2>
-      <div class="page"><b>For AI agents.</b><span>If you're a human, there's nothing to do here.</span></div>
+      <div class="box page"><b>For AI agents.</b><span>If you're a human, there's nothing to do here.</span></div>
+      <p>That's the whole page. Nothing to click.</p>
     </div>
     <div class="hid">
       <h2>What an AI sees</h2>
-      <pre id="hidden" tabindex="0" aria-label="The hidden part of the page">Reading the page…</pre>
+      <pre class="box" id="hidden" tabindex="0" aria-label="The hidden part of the page">Reading the page…</pre>
+      <p>Same page. This bit is hidden in it.</p>
     </div>
     <div class="run">
-      <h2>Now send one in</h2>
-      <p>This talks to the real server. Nothing here is faked.</p>
+      <h2>Send one in</h2>
+      <ol id="log" aria-live="polite">
+        <li><b>It asks for the page</b><i></i><span>and gets turned away</span></li>
+        <li><b>It follows the hidden link</b><i></i><span>and gets a pass</span></li>
+        <li><b>It asks again</b><i></i><span>and gets in</span></li>
+      </ol>
       <button class="btn" id="go">Send an agent</button>
-      <ol id="log" aria-live="polite"></ol>
     </div>
   </section>
 
@@ -81,6 +86,6 @@ http.createServer(stile.wrap(app)).listen(3000);</pre>
   <a href="https://github.com/rar-file/STILE">GitHub</a>
 </footer>
 
-<script src="/home.js"></script>
+<script src="/home.js?v=2"></script>
 </body>
 </html>
