@@ -16,10 +16,9 @@
   <ul class="nav-links">
     <li><a href="/spec">Spec</a></li>
     <li><a href="/examples">Examples</a></li>
-    <li><a href="/wall">Wall</a></li>
     <li><a href="/">← Home</a></li>
   </ul>
-  <a class="nav-pill" id="nav-auth" href="/signup">Sign up →</a>
+  <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
 </nav>
 
 <!-- HERO -->
@@ -939,14 +938,6 @@
     populateModels();
   }
 })();
-</script>
-<script src="/_auth.js"></script>
-<script>
-  (function () {
-    if (!Auth.session()) return;
-    const pill = document.getElementById('nav-auth');
-    if (pill) { pill.textContent = 'Dashboard →'; pill.href = '/dashboard'; }
-  }());
 </script>
 
 </body>

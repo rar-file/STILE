@@ -4,18 +4,18 @@ const crypto = require('crypto');
 const createHandler = require('../lib/handler');
 const config = require('../lib/config');
 
-// This is the public *demo* entrypoint (e.g. the Vercel deployment). STILE
-// correctly refuses to boot in production without a real STILE_SECRET — but a
-// zero-config demo deploy often has none, which would 500 every request. If no
-// usable secret is configured, generate an ephemeral one so the demo runs in
-// normal production posture (sessions just won't survive a cold start). Set
-// STILE_SECRET in the platform env for a stable, real secret instead.
-const report = config.load();
-if (!report.values.secret) {
-  report.values.secret = crypto.randomBytes(32).toString('hex');
-  report.blocked = false;
-  report.issues = [];
+// The public demo (this is what Vercel runs). STILE refuses to start in
+// production without STILE_SECRET and STILE_IP_SALT, which is right for a real
+// site but took the demo down whenever either one was missing. Fill in only
+// what's missing:
+//   - no secret: a random one, so sessions end when the instance does
+//   - no salt:   derived from the secret, so it's private to this deployment
+// Anything set but unsafe (a short secret, a known password) still stops it.
+const env = { ...process.env };
+if (!env.STILE_SECRET) env.STILE_SECRET = crypto.randomBytes(32).toString('hex');
+if (!env.STILE_IP_SALT) {
+  env.STILE_IP_SALT = crypto.createHmac('sha256', env.STILE_SECRET).update('stile-demo-ip-salt').digest('hex');
 }
 
-const handler = createHandler({ config: report });
+const handler = createHandler({ config: config.load({ env }) });
 module.exports = (req, res) => handler(req, res);

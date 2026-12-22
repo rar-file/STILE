@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The Vercel demo answered 500 to every request when `STILE_SECRET` was set but
+  `STILE_IP_SALT` was not. The demo entry now fills in whichever one is missing.
+- The README said `npm install stile`, which installs an unrelated package.
+
+### Changed
+
+- One simple homepage with a live demo, and a shorter README.
+
 ## [0.4.0] - 2026-06-12
 
 ### Added

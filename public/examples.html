@@ -16,10 +16,9 @@
   <ul class="nav-links">
     <li><a href="/spec">Spec</a></li>
     <li><a href="/playground">Playground</a></li>
-    <li><a href="/wall">Wall</a></li>
     <li><a href="/">← Home</a></li>
   </ul>
-  <a class="nav-pill" id="nav-auth" href="/signup">Sign up →</a>
+  <a class="nav-pill" href="https://github.com/rar-file/STILE">GitHub</a>
 </nav>
 
 <!-- HERO -->
@@ -112,7 +111,7 @@
     <span class="label" style="color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.5)">Same drop-in</span>
     <h2 class="ex-snippet-h">Each site<br>uses one snippet.</h2>
     <p style="margin-top:14px;font-size:13px;color:rgba(255,255,255,.85)">Five surfaces, five tiers, one piece of middleware. Per-route config picks which paths to gate &amp; how strict.</p>
-    <a class="btn" style="margin-top:18px;background:#fff;color:var(--black);border-color:#fff" href="/dashboard">Build your own →</a>
+    <a class="btn" style="margin-top:18px;background:#fff;color:var(--black);border-color:#fff" href="https://github.com/rar-file/STILE">Build your own →</a>
   </div>
   <div class="cell s8 no-r ex-snippet-code">
     <pre class="code-block" style="margin-top:0">// express
@@ -230,13 +229,5 @@ app.use(stile({
   .ex-snippet-block .cell.s4, .ex-snippet-block .cell.s8 { grid-column: 1 / -1 !important; }
 }
 </style>
-<script src="/_auth.js"></script>
-<script>
-  (function () {
-    if (!Auth.session()) return;
-    const pill = document.getElementById('nav-auth');
-    if (pill) { pill.textContent = 'Dashboard →'; pill.href = '/dashboard'; }
-  }());
-</script>
 </body>
 </html>
